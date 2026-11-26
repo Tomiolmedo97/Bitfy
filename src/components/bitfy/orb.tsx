@@ -1,117 +1,126 @@
-import { useEffect, useRef } from "react";
-import { Reveal } from "./reveal";
+import { useState } from "react";
+import { OrbitalCanvas } from "./orbital-canvas";
+import { PROCESS_STEPS } from "@/data/bitfy";
 
 export function Orb() {
-  const canvasRef = useRef<HTMLCanvasElement>(null);
-
-  useEffect(() => {
-    const canvas = canvasRef.current;
-    if (!canvas) return;
-    const ctx = canvas.getContext("2d");
-    if (!ctx) return;
-
-    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const fine = window.matchMedia("(hover: hover) and (pointer: fine)").matches;
-
-    let w = 0;
-    let h = 0;
-    let raf = 0;
-    let mx = 0.5;
-    let my = 0.5;
-    let tx = 0.5;
-    let ty = 0.5;
-    let t = 0;
-
-    const resize = () => {
-      const rect = canvas.getBoundingClientRect();
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.75);
-      w = rect.width;
-      h = rect.height;
-      canvas.width = Math.floor(w * dpr);
-      canvas.height = Math.floor(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    };
-
-    const onMove = (e: PointerEvent) => {
-      const rect = canvas.getBoundingClientRect();
-      tx = (e.clientX - rect.left) / rect.width;
-      ty = (e.clientY - rect.top) / rect.height;
-    };
-
-    const draw = () => {
-      t += 0.008;
-      mx += (tx - mx) * 0.06;
-      my += (ty - my) * 0.06;
-      ctx.clearRect(0, 0, w, h);
-
-      const cx = w * (0.5 + (mx - 0.5) * 0.18);
-      const cy = h * (0.5 + (my - 0.5) * 0.18);
-      const radius = Math.min(w, h) * 0.32;
-
-      const g = ctx.createRadialGradient(cx, cy, radius * 0.1, cx, cy, radius * 1.6);
-      g.addColorStop(0, "rgba(196, 165, 116, 0.55)");
-      g.addColorStop(0.35, "rgba(139, 94, 60, 0.28)");
-      g.addColorStop(1, "rgba(44, 33, 28, 0)");
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.arc(cx, cy, radius * 1.55, 0, Math.PI * 2);
-      ctx.fill();
-
-      ctx.strokeStyle = "rgba(196, 165, 116, 0.28)";
-      ctx.lineWidth = 1;
-      const rings = 7;
-      for (let i = 0; i < rings; i++) {
-        const p = i / rings;
-        const rx = radius * (0.35 + p * 0.85);
-        const ry = rx * (0.62 + Math.sin(t + i) * 0.06);
-        ctx.beginPath();
-        ctx.ellipse(cx, cy, rx, ry, t * 0.4 + i * 0.35 + (mx - 0.5), 0, Math.PI * 2);
-        ctx.stroke();
-      }
-
-      const dots = 42;
-      for (let i = 0; i < dots; i++) {
-        const a = (i / dots) * Math.PI * 2 + t * 0.6;
-        const r = radius * (0.55 + Math.sin(t + i) * 0.08);
-        const x = cx + Math.cos(a) * r * (1 + (mx - 0.5) * 0.2);
-        const y = cy + Math.sin(a) * r * 0.7 * (1 + (my - 0.5) * 0.2);
-        ctx.fillStyle = i % 5 === 0 ? "rgba(196,165,116,0.9)" : "rgba(247,244,240,0.35)";
-        ctx.beginPath();
-        ctx.arc(x, y, i % 5 === 0 ? 2.2 : 1.1, 0, Math.PI * 2);
-        ctx.fill();
-      }
-
-      raf = requestAnimationFrame(draw);
-    };
-
-    resize();
-    window.addEventListener("resize", resize);
-    if (fine) canvas.addEventListener("pointermove", onMove, { passive: true });
-    if (!reduce) raf = requestAnimationFrame(draw);
-    else draw();
-
-    return () => {
-      window.removeEventListener("resize", resize);
-      canvas.removeEventListener("pointermove", onMove);
-      cancelAnimationFrame(raf);
-    };
-  }, []);
+  const [activeStep, setActiveStep] = useState(0);
+  const current = PROCESS_STEPS[activeStep];
 
   return (
-    <section className="relative overflow-hidden bg-espresso px-5 py-24 md:px-10 md:py-32">
-      <div className="mx-auto grid max-w-[1400px] items-center gap-10 md:grid-cols-2">
-        <Reveal>
-          <p className="mb-4 text-[11px] tracking-[0.28em] text-trigo uppercase">Proceso</p>
-          <h2 className="font-display text-4xl tracking-[-0.04em] text-crema md:text-5xl">
-            Alcance cerrado. Trato directo. Web lista para usar.
-          </h2>
-          <p className="mt-5 max-w-md text-base leading-relaxed text-crema/65">
-            Tiempos cortos, precios accesibles y diseño enfocado en que el visitante entienda y
-            contacte. Digitalizá tu negocio, a tu ritmo.
-          </p>
-        </Reveal>
-        <div className="relative h-[320px] md:h-[460px]">
-          <canvas ref={canvasRef} className="h-full w-full" aria-hidden />
+    <section
+      id="process"
+      className="relative overflow-hidden bg-espresso-deep py-24 text-crema md:py-36"
+    >
+      <div className="mx-auto max-w-[1380px] px-6 md:px-10">
+        <div className="mb-12 flex items-center justify-between border-b border-crema/10 pb-5">
+          <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-trigo uppercase">
+            <span>04</span>
+            <span className="h-[1px] w-8 bg-trigo/40" />
+            <span>Proceso</span>
+          </div>
+          <span className="font-mono text-[11px] tracking-[0.16em] text-crema/40 uppercase">
+            DEL BRIEF AL LANZAMIENTO
+          </span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12 lg:items-center">
+          <div className="lg:col-span-7">
+            <h2 className="font-display text-[clamp(2.2rem,4.5vw,3.9rem)] font-medium leading-[1.06] tracking-[-0.035em] text-crema">
+              Alcance cerrado.{" "}
+              <span className="font-serif text-[1.12em] font-normal italic text-trigo">
+                Trato directo.
+              </span>{" "}
+              Web lista para usar.
+            </h2>
+            <p className="mt-5 max-w-xl text-[15px] leading-relaxed text-crema/65 md:text-base">
+              Tiempos cortos, precios accesibles y diseño enfocado en que el visitante entienda y
+              contacte. Digitalizá tu negocio, a tu ritmo.
+            </p>
+
+            <div className="mt-10 border-t border-crema/12">
+              {PROCESS_STEPS.map((step, idx) => {
+                const active = idx === activeStep;
+                return (
+                  <button
+                    key={step.index}
+                    type="button"
+                    onMouseEnter={() => setActiveStep(idx)}
+                    onClick={() => setActiveStep(idx)}
+                    data-cursor="FASE"
+                    className={`group flex w-full flex-col border-b border-crema/12 py-5 text-left transition-all duration-300 ${
+                      active ? "bg-crema/[0.04] px-4" : "px-1 opacity-70 hover:opacity-100"
+                    }`}
+                  >
+                    <div className="flex w-full items-center justify-between gap-4">
+                      <div className="flex items-baseline gap-4">
+                        <span
+                          className={`font-mono text-xs ${
+                            active ? "text-trigo" : "text-crema/45"
+                          }`}
+                        >
+                          {step.index}
+                        </span>
+                        <span className="font-display text-lg font-medium text-crema md:text-xl">
+                          {step.title}
+                        </span>
+                      </div>
+                      <span className="shrink-0 font-mono text-[11px] tracking-[0.14em] text-trigo/85 uppercase">
+                        {step.duration}
+                      </span>
+                    </div>
+
+                    <div
+                      className={`grid transition-all duration-400 ease-out ${
+                        active ? "mt-3 grid-rows-[1fr] opacity-100" : "grid-rows-[0fr] opacity-0"
+                      }`}
+                    >
+                      <div className="overflow-hidden pl-8">
+                        <p className="text-sm leading-relaxed text-crema/70">{step.description}</p>
+                        <p className="mt-2.5 font-mono text-[10px] tracking-[0.14em] text-trigo uppercase">
+                          ENTREGABLE: {step.deliverable}
+                        </p>
+                      </div>
+                    </div>
+                  </button>
+                );
+              })}
+            </div>
+          </div>
+
+          <div className="lg:col-span-5">
+            <div className="relative overflow-hidden rounded-2xl border border-crema/12 bg-espresso/65 p-5 shadow-2xl">
+              <div className="flex items-center justify-between font-mono text-[10px] tracking-[0.18em] text-crema/45 uppercase">
+                <span>FASE ACTIVA · {current.phase}</span>
+                <span className="text-trigo">{current.duration}</span>
+              </div>
+
+              <div className="relative my-2 aspect-square w-full">
+                <OrbitalCanvas activeStep={activeStep} />
+              </div>
+
+              <div className="flex items-center justify-between border-t border-crema/10 pt-4">
+                <div>
+                  <p className="font-mono text-[10px] tracking-[0.14em] text-crema/45 uppercase">
+                    Entregable clave
+                  </p>
+                  <p className="mt-0.5 text-xs font-medium text-trigo">{current.deliverable}</p>
+                </div>
+                <div className="flex gap-1.5">
+                  {PROCESS_STEPS.map((s, idx) => (
+                    <button
+                      key={s.index}
+                      type="button"
+                      onClick={() => setActiveStep(idx)}
+                      aria-label={`Fase ${s.index}`}
+                      className={`h-1.5 rounded-full transition-all ${
+                        idx === activeStep ? "w-6 bg-trigo" : "w-2 bg-crema/20"
+                      }`}
+                    />
+                  ))}
+                </div>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
