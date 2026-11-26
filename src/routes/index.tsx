@@ -9,6 +9,7 @@ import { About } from "@/components/bitfy/about";
 import { Services } from "@/components/bitfy/services";
 import { Work } from "@/components/bitfy/work";
 import { Orb } from "@/components/bitfy/orb";
+import { Faq } from "@/components/bitfy/faq";
 import { Contact } from "@/components/bitfy/contact";
 import { Footer } from "@/components/bitfy/footer";
 
@@ -28,6 +29,7 @@ function Home() {
         <Services />
         <Work />
         <Orb />
+        <Faq />
         <Contact />
       </main>
       <Footer />

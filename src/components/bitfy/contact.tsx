@@ -35,7 +35,7 @@ export function Contact() {
       <div className="mx-auto max-w-[1380px] px-6 md:px-10">
         <div className="mb-12 flex items-center justify-between border-b border-espresso/12 pb-5">
           <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-castano uppercase">
-            <span>05</span>
+            <span>06</span>
             <span className="h-[1px] w-8 bg-castano/40" />
             <span>Contacto</span>
           </div>

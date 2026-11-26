@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+Host: https://www.bitfy.com.ar
+Sitemap: https://www.bitfy.com.ar/sitemap.xml

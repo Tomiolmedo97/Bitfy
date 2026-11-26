@@ -101,7 +101,11 @@ export function Work() {
                   />
                   <img
                     src={project.image}
-                    alt={`Sitio web ${project.title}`}
+                    alt={`Sitio web ${project.title} (${project.category}) — ${project.location}`}
+                    width={1280}
+                    height={800}
+                    loading="lazy"
+                    decoding="async"
                     className="relative h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
                   />
 

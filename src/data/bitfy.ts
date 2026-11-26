@@ -354,3 +354,48 @@ export const PROCESS_STEPS: ProcessStep[] = [
     deliverable: "Sitio online + soporte de salida",
   },
 ];
+
+export interface FaqItem {
+  index: string;
+  question: string;
+  answer: string;
+}
+
+export const FAQS: FaqItem[] = [
+  {
+    index: "01",
+    question: "¿Cuánto tarda en estar lista una página web con Bitfy?",
+    answer:
+      "Una landing page o catálogo simple suele quedar publicado entre 7 y 14 días desde que definimos el alcance. Los sitios institucionales o plataformas a medida toman entre 2 y 4 semanas, con avances visibles desde los primeros días.",
+  },
+  {
+    index: "02",
+    question: "¿Cómo funciona un catálogo web con pedidos por WhatsApp?",
+    answer:
+      "Tus clientes exploran productos o servicios desde el celular, eligen cantidades o variantes y tocan un botón que abre tu WhatsApp con el pedido ya armado y ordenado. Sin comisiones por venta, sin registros obligatorios ni fricción.",
+  },
+  {
+    index: "03",
+    question: "¿Qué incluye el servicio de diseño y desarrollo web?",
+    answer:
+      "Incluye diseño visual a medida adaptado a tu marca, desarrollo responsive para celular y escritorio, optimización de velocidad y SEO técnico base, integración directa con WhatsApp y puesta online en tu dominio.",
+  },
+  {
+    index: "04",
+    question: "¿Necesito tener dominio y hosting antes de empezar?",
+    answer:
+      "No hace falta. Si ya tenés dominio (por ejemplo .com.ar o .com), conectamos el sitio nuevo ahí. Si todavía no lo registraste, te guiamos paso a paso para dejarlo a tu nombre y desplegamos en infraestructura rápida y confiable.",
+  },
+  {
+    index: "05",
+    question: "¿Trabajan solo en Buenos Aires o con clientes de toda Argentina?",
+    answer:
+      "Estamos basados en Buenos Aires (Zona Norte y CABA), pero trabajamos 100% remoto con emprendedores, profesionales y PyMEs de toda Argentina y el exterior, con trato directo por WhatsApp y videollamadas breves.",
+  },
+  {
+    index: "06",
+    question: "¿Cómo se cotiza y cómo se paga un proyecto?",
+    answer:
+      "Arrancamos con una charla corta por WhatsApp para entender qué necesitás y te pasamos una propuesta con alcance, plazo y precio cerrado. Sin abonos sorpresa ni plataformas sobredimensionadas.",
+  },
+];

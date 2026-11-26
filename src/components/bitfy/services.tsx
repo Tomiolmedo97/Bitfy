@@ -148,7 +148,11 @@ export function Services() {
                     <div className={`absolute inset-0 bg-gradient-to-br ${service.fallbackTone}`} />
                     <img
                       src={service.image}
-                      alt={service.title}
+                      alt={`${service.title} — diseño web a medida por Bitfy`}
+                      width={1280}
+                      height={960}
+                      loading="lazy"
+                      decoding="async"
                       className="relative h-full w-full object-cover object-top"
                     />
                     <div className="absolute inset-0 bg-gradient-to-t from-espresso-deep/85 via-espresso-deep/15 to-transparent" />

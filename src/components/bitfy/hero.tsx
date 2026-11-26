@@ -64,10 +64,7 @@ export function Hero() {
 
         <div className="grid grid-cols-1 items-end gap-12 lg:grid-cols-12 lg:gap-10">
           <div className="lg:col-span-7">
-            <h1
-              className="reveal-stagger font-display text-[clamp(3rem,6.8vw,6.2rem)] font-medium leading-[0.96] tracking-[-0.045em] text-espresso"
-              style={{ animationDelay: "0.28s" }}
-            >
+            <h1 className="font-display text-[clamp(3rem,6.8vw,6.2rem)] font-medium leading-[0.96] tracking-[-0.045em] text-espresso">
               <span className="block">Tu presencia</span>
               <span className="mt-1 flex flex-wrap items-baseline gap-x-4">
                 <span className="font-serif text-[1.12em] font-normal italic tracking-[-0.015em] text-castano">
@@ -178,7 +175,12 @@ export function Hero() {
                   <img
                     key={project.id}
                     src={project.image}
-                    alt={project.title}
+                    alt={`${project.title} — ${project.category} diseñado por Bitfy`}
+                    width={1280}
+                    height={800}
+                    loading={idx === 0 ? "eager" : "lazy"}
+                    fetchPriority={idx === 0 ? "high" : "low"}
+                    decoding="async"
                     className={`absolute inset-0 h-full w-full object-cover object-top transition-all duration-700 ease-out ${
                       idx === activeIdx
                         ? "scale-100 opacity-100 group-hover:scale-[1.04]"

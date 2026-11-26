@@ -73,6 +73,11 @@ export function Footer() {
                 </a>
               </li>
               <li>
+                <a href="#faq" className="transition-colors hover:text-trigo">
+                  Preguntas frecuentes
+                </a>
+              </li>
+              <li>
                 <a href="#contact" className="transition-colors hover:text-trigo">
                   Contacto
                 </a>
