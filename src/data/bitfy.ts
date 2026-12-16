@@ -162,15 +162,31 @@ export const SERVICES: ServiceItem[] = [
     shortTitle: "A medida",
     description:
       "La web justa para este momento del negocio. Diseñada a medida de tu flujo real, sin vender tecnología de más.",
-    idealFor: "Plataformas simples, reservas y propuestas digitales",
+    idealFor: "Portales privados, calculadoras internas y propuestas digitales",
     highlights: [
       "Alcance cerrado y transparente",
       "UI interactiva de alta precisión",
       "Escalable a tu ritmo",
     ],
-    image: "/work/predio.jpg",
+    image: "/work/bangert-presupuestos.jpg",
     fallbackTone: "from-[#231a16] via-[#4a372c] to-[#c4a574]",
     accentLabel: "SOLUCIONES A MEDIDA",
+  },
+  {
+    index: "05",
+    title: "Sistema de reservas",
+    shortTitle: "Reservas",
+    description:
+      "Gestioná turnos, citas o alquiler de espacios online sin mensajes de ida y vuelta. Agenda clara y adaptable a distintos rubros.",
+    idealFor: "Canchas, salones, estética, peluquerías, consultorios y estudios",
+    highlights: [
+      "Disponibilidad y turnos en tiempo real",
+      "Confirmación simple o por WhatsApp",
+      "Adaptable a múltiples negocios",
+    ],
+    image: "/work/predio.jpg",
+    fallbackTone: "from-[#1e2620] via-[#344038] to-[#8b5e3c]",
+    accentLabel: "TURNOS & AGENDA ONLINE",
   },
 ];
 
@@ -304,6 +320,50 @@ export const PROJECTS: ProjectItem[] = [
       "UI limpia y veloz",
     ],
     palette: ["#f5f3ee", "#1d6a47"],
+  },
+  {
+    id: "bangert-patisserie",
+    index: "06",
+    category: "Catálogo",
+    title: "Bangert Pâtisserie",
+    location: "San Miguel, Buenos Aires",
+    year: "2026",
+    url: "https://bangert-patisserie.vercel.app/",
+    image: "/work/bangert-patisserie.jpg",
+    summary:
+      "Pastelería artesanal y tortas a pedido en San Miguel. Catálogo de 18 creaciones con personalización de tamaño, dedicatoria y pedido directo por WhatsApp.",
+    challenge:
+      "Mostrar una carta artesanal variada (clásicas, cheesecakes, opciones sin azúcar y tortas personalizadas) simplificando el armado de pedidos con 48 hs de anticipación.",
+    solution:
+      "Diseñamos un catálogo cálido y editorial con filtros por categoría, buscador en vivo, selector de diámetro (20 y 26 cm) y carrito multi-ítem que envía el pedido completo por WhatsApp.",
+    highlights: [
+      "Personalización 20 / 26 cm",
+      "Carrito multi-ítem a WhatsApp",
+      "Filtros + buscador en vivo",
+    ],
+    palette: ["#faf6f2", "#8c5a3c"],
+  },
+  {
+    id: "bangert-presupuestos",
+    index: "07",
+    category: "Plataforma",
+    title: "Bangert — Taller de Presupuestos",
+    location: "San Miguel, Buenos Aires",
+    year: "2026",
+    url: "https://bangert-patisserie.vercel.app/presupuestos",
+    image: "/work/bangert-presupuestos.jpg",
+    summary:
+      "Portal privado de gestión interna para la pastelería: permite administrar precios de materias primas y calcular costos y presupuestos de tortas a pedido al instante.",
+    challenge:
+      "Reemplazar planillas manuales donde cada cambio en el precio de un insumo obligaba a recalcular uno por uno los costos y márgenes de cada torta.",
+    solution:
+      "Creamos un portal web con acceso privado por usuario y contraseña para centralizar materias primas, recetas y cálculos de costos precisos en segundos desde cualquier dispositivo.",
+    highlights: [
+      "Portal privado con login",
+      "Gestión de materias primas",
+      "Cálculo automático de costos",
+    ],
+    palette: ["#faf6f2", "#8c5a3c"],
   },
 ];
 

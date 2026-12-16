@@ -2,7 +2,13 @@ import { useState, type FormEvent } from "react";
 import { ArrowUpRight, Check, Copy, MessageCircle } from "lucide-react";
 import { buildWhatsAppUrl, WHATSAPP_DISPLAY } from "@/data/bitfy";
 
-const PROJECT_TYPES = ["Landing", "Catálogo", "Institucional", "Otra solución simple"] as const;
+const PROJECT_TYPES = [
+  "Landing",
+  "Catálogo",
+  "Institucional",
+  "Sistema de reservas",
+  "Otra solución simple",
+] as const;
 const TIMELINES = ["Lo antes posible", "En 2 a 4 semanas", "Estoy explorando"] as const;
 
 export function Contact() {

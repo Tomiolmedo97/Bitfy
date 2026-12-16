@@ -16,7 +16,7 @@ export function Services() {
             <span>Servicios</span>
           </div>
           <span className="font-mono text-[11px] tracking-[0.16em] text-muted uppercase">
-            04 FORMATOS DE ENTREGA
+            0{SERVICES.length} FORMATOS DE ENTREGA
           </span>
         </div>
 
