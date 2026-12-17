@@ -34,7 +34,7 @@ interface BitfyWordmarkProps {
 
 const toneClasses: Record<NonNullable<BitfyWordmarkProps["tone"]>, string> = {
   castano: "text-espresso md:text-castano",
-  trigo: "text-trigo",
+  trigo: "text-trigo-light",
   espresso: "text-espresso",
   crema: "text-crema",
 };

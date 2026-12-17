@@ -4,7 +4,6 @@ import { Preloader } from "@/components/bitfy/preloader";
 import { CustomCursor } from "@/components/bitfy/custom-cursor";
 import { Nav } from "@/components/bitfy/nav";
 import { Hero } from "@/components/bitfy/hero";
-import { Marquee } from "@/components/bitfy/marquee";
 import { About } from "@/components/bitfy/about";
 import { Services } from "@/components/bitfy/services";
 import { Work } from "@/components/bitfy/work";
@@ -24,7 +23,6 @@ function Home() {
       <Nav />
       <main>
         <Hero />
-        <Marquee />
         <About />
         <Services />
         <Work />

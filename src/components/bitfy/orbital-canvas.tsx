@@ -69,15 +69,8 @@ export function OrbitalCanvas({ activeStep }: OrbitalCanvasProps) {
       const cy = height / 2 + mouse.y * 12;
       const scale = Math.min(width, height);
 
-      const glow = ctx.createRadialGradient(cx, cy, 4, cx, cy, scale * 0.46);
-      glow.addColorStop(0, "rgba(196, 165, 116, 0.34)");
-      glow.addColorStop(0.4, "rgba(139, 94, 60, 0.14)");
-      glow.addColorStop(1, "rgba(26, 19, 16, 0)");
-      ctx.fillStyle = glow;
-      ctx.fillRect(0, 0, width, height);
-
       ctx.save();
-      ctx.strokeStyle = "rgba(247, 244, 240, 0.06)";
+      ctx.strokeStyle = "rgba(247, 244, 240, 0.08)";
       ctx.lineWidth = 1;
       ctx.setLineDash([4, 6]);
       ctx.beginPath();
@@ -101,9 +94,9 @@ export function OrbitalCanvas({ activeStep }: OrbitalCanvasProps) {
         ctx.beginPath();
         ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
         ctx.strokeStyle = isFocused
-          ? "rgba(196, 165, 116, 0.65)"
-          : "rgba(196, 165, 116, 0.18)";
-        ctx.lineWidth = isFocused ? 1.4 : 0.9;
+          ? "rgba(224, 200, 159, 0.78)"
+          : "rgba(196, 165, 116, 0.24)";
+        ctx.lineWidth = isFocused ? 1.5 : 0.9;
         ctx.stroke();
 
         for (let d = 0; d < ring.dots; d++) {
@@ -111,40 +104,28 @@ export function OrbitalCanvas({ activeStep }: OrbitalCanvasProps) {
           const px = Math.cos(theta) * rx;
           const py = Math.sin(theta) * ry;
 
-          const pGlow = ctx.createRadialGradient(px, py, 0.5, px, py, isFocused ? 12 : 7);
-          pGlow.addColorStop(
-            0,
-            isFocused ? "rgba(247, 244, 240, 0.95)" : "rgba(196, 165, 116, 0.8)",
-          );
-          pGlow.addColorStop(0.5, "rgba(196, 165, 116, 0.35)");
-          pGlow.addColorStop(1, "rgba(196, 165, 116, 0)");
-          ctx.fillStyle = pGlow;
+          ctx.fillStyle = isFocused ? "#f7f4f0" : "#e0c89f";
           ctx.beginPath();
-          ctx.arc(px, py, isFocused ? 12 : 7, 0, Math.PI * 2);
-          ctx.fill();
-
-          ctx.fillStyle = isFocused ? "#f7f4f0" : "#c4a574";
-          ctx.beginPath();
-          ctx.arc(px, py, isFocused ? 2.6 : 1.7, 0, Math.PI * 2);
+          ctx.arc(px, py, isFocused ? 3 : 1.9, 0, Math.PI * 2);
           ctx.fill();
         }
 
         ctx.restore();
       });
 
+      // Center architectural node (no template index numbers)
       ctx.beginPath();
-      ctx.arc(cx, cy, 24, 0, Math.PI * 2);
-      ctx.fillStyle = "rgba(26, 19, 16, 0.92)";
+      ctx.arc(cx, cy, 18, 0, Math.PI * 2);
+      ctx.fillStyle = "#1a1310";
       ctx.fill();
-      ctx.strokeStyle = "rgba(196, 165, 116, 0.55)";
-      ctx.lineWidth = 1.2;
+      ctx.strokeStyle = "rgba(224, 200, 159, 0.65)";
+      ctx.lineWidth = 1.25;
       ctx.stroke();
 
-      ctx.fillStyle = "#c4a574";
-      ctx.font = '500 11px "JetBrains Mono", monospace';
-      ctx.textAlign = "center";
-      ctx.textBaseline = "middle";
-      ctx.fillText(`0${stepRef.current + 1}`, cx, cy);
+      ctx.beginPath();
+      ctx.arc(cx, cy, 3.5, 0, Math.PI * 2);
+      ctx.fillStyle = "#e0c89f";
+      ctx.fill();
 
       rafId = requestAnimationFrame(draw);
     };

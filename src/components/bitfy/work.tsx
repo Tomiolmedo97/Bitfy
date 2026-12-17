@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { ArrowUpRight, ExternalLink, Layers, X } from "lucide-react";
+import { ArrowDiagonal, CloseCross } from "./icons";
 import {
   buildWhatsAppUrl,
   type ProjectCategory,
@@ -16,26 +16,22 @@ export function Work() {
   const filtered = filter === "Todos" ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
 
   return (
-    <section id="work" className="relative bg-hielo/55 py-24 md:py-36">
+    <section id="work" className="relative bg-hielo/60 py-24 md:py-36">
       <div className="mx-auto max-w-[1380px] px-6 md:px-10">
-        <div className="mb-12 flex items-center justify-between border-b border-espresso/12 pb-5">
-          <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.2em] text-castano uppercase">
-            <span>03</span>
-            <span className="h-[1px] w-8 bg-castano/40" />
-            <span>Obra seleccionada</span>
-          </div>
+        <div className="mb-12 flex items-center justify-between border-b border-espresso/14 pb-5">
+          <span className="font-mono text-[11px] tracking-[0.2em] text-castano uppercase">
+            Obra seleccionada
+          </span>
           <span className="font-mono text-[11px] tracking-[0.16em] text-muted uppercase">
-            0{PROJECTS.length} SITIOS EN PRODUCCIÓN
+            {PROJECTS.length} sitios en producción
           </span>
         </div>
 
         <div className="flex flex-col justify-between gap-8 lg:flex-row lg:items-end">
           <div className="max-w-2xl">
-            <h2 className="font-display text-[clamp(2.2rem,4.8vw,4.3rem)] font-medium leading-[1.03] tracking-[-0.035em] text-espresso">
+            <h2 className="font-display text-[clamp(2.2rem,4.5vw,4rem)] font-medium leading-[1.04] tracking-[-0.03em] text-espresso">
               Sitios en el aire.{" "}
-              <span className="font-serif text-[1.12em] font-normal italic text-castano">
-                Negocios reales.
-              </span>
+              <span className="font-serif font-normal italic text-castano">Negocios reales.</span>
             </h2>
             <p className="mt-4 text-[15px] leading-relaxed text-muted md:text-base">
               Landings, catálogos, plataformas e institucionales publicados. Cada proyecto se diseña
@@ -59,12 +55,12 @@ export function Work() {
                   className={`inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium transition-all duration-300 ${
                     active
                       ? "bg-espresso text-crema shadow-md shadow-espresso/15"
-                      : "border border-espresso/15 bg-crema/70 text-espresso/75 hover:border-castano hover:text-castano"
+                      : "border border-espresso/18 bg-crema text-espresso hover:border-castano hover:text-castano"
                   }`}
                 >
                   <span>{cat}</span>
-                  <span className={`font-mono text-[10px] ${active ? "text-trigo" : "text-muted"}`}>
-                    0{count}
+                  <span className={`font-mono text-[10px] ${active ? "text-trigo-light" : "text-muted"}`}>
+                    ({count})
                   </span>
                 </button>
               );
@@ -80,7 +76,7 @@ export function Work() {
             return (
               <article
                 key={project.id}
-                className={`group flex flex-col overflow-hidden rounded-2xl border border-espresso/12 bg-crema transition-all duration-500 hover:border-castano/45 hover:shadow-2xl hover:shadow-espresso/10 ${
+                className={`group flex flex-col overflow-hidden rounded-2xl border border-espresso/14 bg-crema transition-all duration-500 hover:border-castano/45 hover:shadow-2xl hover:shadow-espresso/10 ${
                   isHeroSpan ? "md:col-span-2 lg:grid lg:grid-cols-12" : ""
                 } ${isStaggered ? "md:translate-y-8" : ""}`}
               >
@@ -106,16 +102,12 @@ export function Work() {
                     height={800}
                     loading="lazy"
                     decoding="async"
-                    className="relative h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.045]"
+                    className="relative h-full w-full object-cover object-top transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]"
                   />
 
-                  <div className="absolute top-4 left-4 flex items-center gap-2 rounded-full border border-crema/20 bg-espresso-deep/75 px-3.5 py-1.5 font-mono text-[10px] tracking-[0.16em] text-trigo uppercase backdrop-blur-md">
-                    <span>{project.index}</span>
-                    <span className="text-crema/35">·</span>
-                    <span className="text-crema">{project.category}</span>
+                  <div className="absolute top-4 left-4 rounded-full border border-crema/25 bg-espresso-deep/85 px-3.5 py-1.5 font-mono text-[10px] tracking-[0.14em] text-crema uppercase backdrop-blur-md">
+                    {project.category}
                   </div>
-
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-espresso-deep/55 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
                 </div>
 
                 <div
@@ -124,7 +116,7 @@ export function Work() {
                   }`}
                 >
                   <div>
-                    <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.16em] text-castano uppercase">
+                    <div className="flex items-center justify-between font-mono text-[11px] tracking-[0.14em] text-castano uppercase">
                       <span>{project.location}</span>
                       <span className="text-muted">{project.year}</span>
                     </div>
@@ -141,7 +133,7 @@ export function Work() {
                       {project.highlights.map((tag) => (
                         <span
                           key={tag}
-                          className="rounded-full border border-espresso/10 bg-hielo/80 px-3 py-1 font-mono text-[10px] tracking-[0.08em] text-espresso/75"
+                          className="rounded-full border border-espresso/12 bg-hielo px-3 py-1 font-mono text-[10px] tracking-[0.06em] text-espresso"
                         >
                           {tag}
                         </span>
@@ -149,26 +141,25 @@ export function Work() {
                     </div>
                   </div>
 
-                  <div className="mt-8 flex items-center justify-between border-t border-espresso/10 pt-5">
+                  <div className="mt-8 flex items-center justify-between border-t border-espresso/12 pt-5">
                     <button
                       type="button"
                       onClick={() => setSelected(project)}
                       data-cursor="DETALLES"
-                      className="inline-flex items-center gap-2 font-mono text-[11px] tracking-[0.16em] text-espresso/75 uppercase transition-colors hover:text-castano"
+                      className="border-b border-espresso/30 pb-0.5 font-mono text-[11px] tracking-[0.14em] text-espresso uppercase transition-colors hover:border-castano hover:text-castano"
                     >
-                      <Layers className="h-3.5 w-3.5 text-castano" />
-                      <span>Vista rápida</span>
+                      Vista rápida
                     </button>
 
                     <a
                       href={project.url}
                       target="_blank"
                       rel="noreferrer"
-                      data-cursor="VER SITIO ↗"
+                      data-cursor="VER SITIO"
                       className="group/link inline-flex items-center gap-2 rounded-full bg-espresso px-4 py-2 text-xs font-medium text-crema transition-colors duration-300 hover:bg-castano"
                     >
                       <span>Ver sitio</span>
-                      <ArrowUpRight className="h-3.5 w-3.5 text-trigo transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-crema" />
+                      <ArrowDiagonal className="h-3 w-3 text-trigo-light transition-transform duration-300 group-hover/link:translate-x-0.5 group-hover/link:-translate-y-0.5 group-hover/link:text-crema" />
                     </a>
                   </div>
                 </div>
@@ -188,12 +179,10 @@ export function Work() {
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-trigo/25 bg-crema text-espresso shadow-2xl"
+            className="relative max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl border border-trigo/30 bg-crema text-espresso shadow-2xl"
           >
-            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-espresso/10 bg-crema/90 px-6 py-4 backdrop-blur-md">
-              <div className="flex items-center gap-3 font-mono text-[11px] tracking-[0.18em] text-castano uppercase">
-                <span>{selected.index}</span>
-                <span>·</span>
+            <div className="sticky top-0 z-10 flex items-center justify-between border-b border-espresso/12 bg-crema/95 px-6 py-4 backdrop-blur-md">
+              <div className="flex items-center gap-2.5 font-mono text-[11px] tracking-[0.16em] text-castano uppercase">
                 <span>{selected.category}</span>
                 <span className="hidden text-muted sm:inline">· {selected.location}</span>
               </div>
@@ -201,14 +190,14 @@ export function Work() {
                 type="button"
                 onClick={() => setSelected(null)}
                 aria-label="Cerrar detalle"
-                className="flex h-9 w-9 items-center justify-center rounded-full border border-espresso/15 text-espresso transition-colors hover:bg-espresso hover:text-crema"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-espresso/20 text-espresso transition-colors hover:bg-espresso hover:text-crema"
               >
-                <X className="h-4 w-4" />
+                <CloseCross className="h-4 w-4" />
               </button>
             </div>
 
             <div className="p-6 md:p-8">
-              <div className="overflow-hidden rounded-xl border border-espresso/10 bg-espresso">
+              <div className="overflow-hidden rounded-xl border border-espresso/12 bg-espresso">
                 <img
                   src={selected.image}
                   alt={selected.title}
@@ -230,30 +219,30 @@ export function Work() {
                   className="inline-flex shrink-0 items-center gap-2 rounded-full bg-espresso px-5 py-3 text-xs font-medium text-crema transition-colors hover:bg-castano"
                 >
                   <span>Abrir sitio en vivo</span>
-                  <ExternalLink className="h-3.5 w-3.5 text-trigo" />
+                  <ArrowDiagonal className="h-3.5 w-3.5 text-trigo-light" />
                 </a>
               </div>
 
-              <div className="mt-8 grid grid-cols-1 gap-6 border-t border-espresso/10 pt-6 md:grid-cols-2">
-                <div className="rounded-xl bg-hielo/70 p-5">
-                  <p className="font-mono text-[10px] tracking-[0.18em] text-castano uppercase">
-                    EL DESAFÍO
+              <div className="mt-8 grid grid-cols-1 gap-6 border-t border-espresso/12 pt-6 md:grid-cols-2">
+                <div className="rounded-xl bg-hielo p-5">
+                  <p className="font-mono text-[10px] tracking-[0.16em] text-castano uppercase">
+                    El desafío
                   </p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-espresso/85">
+                  <p className="mt-2.5 text-sm leading-relaxed text-espresso">
                     {selected.challenge}
                   </p>
                 </div>
                 <div className="rounded-xl bg-espresso p-5 text-crema">
-                  <p className="font-mono text-[10px] tracking-[0.18em] text-trigo uppercase">
-                    LA SOLUCIÓN BITFY
+                  <p className="font-mono text-[10px] tracking-[0.16em] text-trigo-light uppercase">
+                    La solución Bitfy
                   </p>
-                  <p className="mt-2.5 text-sm leading-relaxed text-crema/80">
+                  <p className="mt-2.5 text-sm leading-relaxed text-crema-soft">
                     {selected.solution}
                   </p>
                 </div>
               </div>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-castano/20 bg-castano/5 px-5 py-4">
+              <div className="mt-6 flex flex-wrap items-center justify-between gap-4 rounded-xl border border-castano/25 bg-hielo/60 px-5 py-4">
                 <span className="text-sm text-espresso">
                   ¿Necesitás un proyecto con un enfoque similar para tu negocio?
                 </span>
@@ -266,7 +255,7 @@ export function Work() {
                   className="inline-flex items-center gap-1.5 font-mono text-xs font-medium tracking-[0.12em] text-castano uppercase hover:underline"
                 >
                   <span>Pedir cotización</span>
-                  <ArrowUpRight className="h-3.5 w-3.5" />
+                  <ArrowDiagonal className="h-3.5 w-3.5" />
                 </a>
               </div>
             </div>

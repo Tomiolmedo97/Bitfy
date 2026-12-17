@@ -121,7 +121,7 @@ export const SERVICES: ServiceItem[] = [
       "Fácil de actualizar",
     ],
     image: "/work/oltre-frutti.jpg",
-    fallbackTone: "from-[#3a281d] via-[#5c3d28] to-[#8b5e3c]",
+    fallbackTone: "from-espresso-deep via-espresso to-castano",
     accentLabel: "COMERCIO & PEDIDOS",
   },
   {
@@ -137,7 +137,7 @@ export const SERVICES: ServiceItem[] = [
       "Integración directa con WhatsApp",
     ],
     image: "/work/m22-store.jpg",
-    fallbackTone: "from-[#1a1310] via-[#2c211c] to-[#4e3628]",
+    fallbackTone: "from-espresso-deep via-espresso to-castano-dark",
     accentLabel: "CONVERSIÓN DIRECTA",
   },
   {
@@ -153,7 +153,7 @@ export const SERVICES: ServiceItem[] = [
       "SEO técnico y performance",
     ],
     image: "/work/lc-arquitectura.jpg",
-    fallbackTone: "from-[#2c211c] via-[#413028] to-[#7a5438]",
+    fallbackTone: "from-espresso via-castano-dark to-castano",
     accentLabel: "IDENTIDAD & CONFIANZA",
   },
   {
@@ -169,7 +169,7 @@ export const SERVICES: ServiceItem[] = [
       "Escalable a tu ritmo",
     ],
     image: "/work/bangert-presupuestos.jpg",
-    fallbackTone: "from-[#231a16] via-[#4a372c] to-[#c4a574]",
+    fallbackTone: "from-espresso-deep via-espresso to-trigo",
     accentLabel: "SOLUCIONES A MEDIDA",
   },
   {
@@ -185,7 +185,7 @@ export const SERVICES: ServiceItem[] = [
       "Adaptable a múltiples negocios",
     ],
     image: "/work/predio.jpg",
-    fallbackTone: "from-[#1e2620] via-[#344038] to-[#8b5e3c]",
+    fallbackTone: "from-espresso-deep via-espresso to-castano",
     accentLabel: "TURNOS & AGENDA ONLINE",
   },
 ];
