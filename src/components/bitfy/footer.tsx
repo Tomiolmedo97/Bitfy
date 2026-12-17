@@ -20,10 +20,10 @@ export function Footer() {
           <div className="mt-5 flex flex-col justify-between gap-8 md:flex-row md:items-end">
             <h2 className="font-display text-[clamp(2.6rem,6.4vw,5.8rem)] font-medium leading-[0.96] tracking-[-0.035em]">
               <span className="font-serif font-normal italic text-trigo-light">
-                Let&apos;s create
+                Tu negocio,
               </span>
               <span className="block text-crema transition-transform duration-500 group-hover:translate-x-2">
-                something great.
+                listo para vender.
               </span>
             </h2>
 
