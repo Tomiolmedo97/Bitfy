@@ -49,7 +49,7 @@ export function BitfyWordmark({
       {showMonogram && (
         <BitfyMonogram
           size={26}
-          className="shrink-0 shadow-sm ring-1 ring-trigo/25 transition-transform duration-500 group-hover:-rotate-6"
+          className="shrink-0 transition-transform duration-500 group-hover:-rotate-6"
         />
       )}
       <span
