@@ -2,7 +2,7 @@ const OG_IMAGE = "https://www.bitfy.com.ar/og.jpg?v=wordmark";
 
 const OG_TAGS = [
   `<meta property="og:title" content="Bitfy">`,
-  `<meta property="og:description" content="Tu presencia digital, sin vueltas.">`,
+  `<meta property="og:description" content="Landings, catálogos con pedido por WhatsApp, reservas y sitios institucionales para negocios en Argentina.">`,
   `<meta property="og:url" content="https://www.bitfy.com.ar/">`,
   `<meta property="og:image" content="${OG_IMAGE}">`,
   `<meta property="og:image:secure_url" content="${OG_IMAGE}">`,
