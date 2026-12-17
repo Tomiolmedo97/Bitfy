@@ -37,8 +37,8 @@ export function Footer() {
           <div className="md:col-span-5">
             <BitfyWordmark tone="trigo" showMonogram />
             <p className="mt-4 max-w-sm text-sm leading-relaxed text-crema-soft">
-              Tu presencia digital, sin vueltas. Diseño y desarrollo web con foco editorial para
-              emprendedores, profesionales y PyMEs en Argentina.
+              Landings, catálogos con pedido por WhatsApp, sistemas de reservas y sitios
+              institucionales para emprendedores, profesionales y PyMEs en Argentina.
             </p>
           </div>
 

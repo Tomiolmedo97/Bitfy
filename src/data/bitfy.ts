@@ -57,7 +57,7 @@ export const AUDIENCES: Audience[] = [
     label: "Emprendedores",
     headline: "Salí al mercado con presencia que inspira respeto desde el día uno.",
     description:
-      "Presencia online económica, clara y rápida: una landing de alto impacto o un catálogo pensado para explicar qué vendés y cerrar por WhatsApp.",
+      "Una landing clara o un catálogo con precios y pedido por WhatsApp — como hicimos para Oltre Frutti o Bangert Pâtisserie — listo para vender desde el celular.",
     deliverables: [
       "Landing page editorial",
       "Catálogo con pedido por WhatsApp",
@@ -129,7 +129,7 @@ export const SERVICES: ServiceItem[] = [
     title: "Landing pages",
     shortTitle: "Landings",
     description:
-      "Una página, una oferta, una acción. Arquitectura visual de alto impacto lista para captar consultas sin vueltas.",
+      "Una página enfocada en una oferta puntual (un servicio, un lanzamiento o una campaña) con formulario o botón directo a tu WhatsApp para captar consultas.",
     idealFor: "Lanzamientos, campañas de pauta y servicios clave",
     highlights: [
       "Narrativa enfocada en conversión",
@@ -222,7 +222,7 @@ export const PROJECTS: ProjectItem[] = [
     summary:
       "Estudio en Nordelta. Un sitio para mostrar obra comercial, hotelera y residencial, con el tono sobrio de un estudio premium.",
     challenge:
-      "Traducir la materialidad y el nivel de detalle de obras hoteleras, comerciales y residenciales en una presencia digital con peso editorial.",
+      "Mostrar obra comercial, hotelera y residencial de Nordelta en un portfolio web ordenado por tipología que permita pedir reuniones de proyecto en un clic.",
     solution:
       "Diseñamos una arquitectura limpia con tipografía serifa de contraste, galería inmersiva de obra y recorridos directos hacia consultas de proyecto.",
     highlights: [
@@ -271,7 +271,7 @@ export const PROJECTS: ProjectItem[] = [
     solution:
       "Construimos una vidriera de alto contraste con foco en el arte de cada prenda, selección clara de talles y cierre directo en un toque.",
     highlights: [
-      "Estética dark de alto impacto",
+      "Catálogo en fondo oscuro",
       "Selector visual de talles",
       "Checkout directo por WhatsApp",
     ],

@@ -39,19 +39,20 @@ export function Hero() {
         <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-12">
           <div className="flex flex-col items-start text-left lg:col-span-5">
             <h1 className="font-display text-[clamp(2.5rem,4.4vw,4.1rem)] font-semibold leading-[1.02] tracking-[-0.035em] text-espresso">
-              Tu presencia{" "}
+              Sitios web que{" "}
               <span className="font-serif font-normal italic tracking-[-0.015em] text-castano">
-                digital,
+                venden,
               </span>{" "}
               sin vueltas.
             </h1>
 
             <p className="mt-6 max-w-md text-base leading-relaxed text-muted md:text-[17px]">
-              Diseño y desarrollo web para{" "}
+              Landings, catálogos con pedido por WhatsApp, sistemas de reservas y sitios
+              institucionales para{" "}
               <span className="font-medium text-espresso">
-                emprendedores, profesionales y PyMEs.
+                emprendedores, profesionales y PyMEs
               </span>{" "}
-              Sitios claros, rápidos de lanzar y pensados para generar consultas reales.
+              — publicados en 7 a 14 días.
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-6">
